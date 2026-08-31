@@ -1,16 +1,26 @@
-import { TestBed } from '@angular/core/testing';
+import { Injectable } from '@angular/core';
 
-import { Auth } from './auth';
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
 
-describe('Auth', () => {
-  let service: Auth;
+  private usuarioLogueado = false;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Auth);
-  });
+  login(email: string, password: string): boolean {
+    if (email === 'usuario@gmail.com' && password === '123456') {
+      this.usuarioLogueado = true;
+      return true;
+    }
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
-  });
-});
+    return false;
+  }
+
+  logout(): void {
+    this.usuarioLogueado = false;
+  }
+
+  estaLogueado(): boolean {
+    return this.usuarioLogueado;
+  }
+}

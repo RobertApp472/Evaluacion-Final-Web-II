@@ -1,1 +1,49 @@
-<p>libros works!</p>
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>📚 Catálogo de Books</h1>
+
+    <div>
+      <button
+        class="btn btn-success me-2"
+        (click)="nuevoLibro()">
+        Nuevo libro
+      </button>
+
+      <button
+        class="btn btn-danger"
+        (click)="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-body">
+
+      <table class="table table-striped table-hover">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Año</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let libro of libros">
+            <td>{{ libro.titulo | uppercase }}</td>
+            <td>{{ libro.autor }}</td>
+            <td>{{ libro.anio }}</td>
+            <td>{{ libro.precio | currency:'USD' }}</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
