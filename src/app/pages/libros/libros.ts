@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LibrosService, Libro } from '../../services/libros';
 import { AuthService } from '../../services/auth';
+import { DescuentoPipe } from '../../pipes/descuento-pipe';
 
 @Component({
   selector: 'app-libros',
-  imports: [CommonModule],
+imports: [CommonModule, DescuentoPipe],
   templateUrl: './libros.html',
   styleUrl: './libros.css'
 })

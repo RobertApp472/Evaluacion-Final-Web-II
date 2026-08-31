@@ -28,17 +28,19 @@
             <th>Título</th>
             <th>Autor</th>
             <th>Año</th>
-            <th>Precio</th>
+<th>Precio</th>
+<th>Precio con 10% descuento</th>
           </tr>
         </thead>
 
         <tbody>
-          <tr *ngFor="let libro of libros">
-            <td>{{ libro.titulo | uppercase }}</td>
-            <td>{{ libro.autor }}</td>
-            <td>{{ libro.anio }}</td>
-            <td>{{ libro.precio | currency:'USD' }}</td>
-          </tr>
+         <tr *ngFor="let libro of libros">
+  <td>{{ libro.titulo | uppercase }}</td>
+  <td>{{ libro.autor }}</td>
+  <td>{{ libro.anio }}</td>
+  <td>{{ libro.precio | currency:'USD' }}</td>
+  <td>{{ (libro.precio | descuentoPipe:10) | currency:'USD' }}</td>
+</tr>
         </tbody>
 
       </table>

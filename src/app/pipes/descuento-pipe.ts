@@ -1,10 +1,12 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'descuento',
+  name: 'descuentoPipe'
 })
 export class DescuentoPipe implements PipeTransform {
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+
+  transform(precio: number, porcentaje: number): number {
+    return precio - (precio * porcentaje / 100);
   }
+
 }
